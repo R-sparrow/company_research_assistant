@@ -1,6 +1,7 @@
-"""根据查询配置生成企业搜索问题。"""
+"""生成企业搜索问题及百度搜索网址。"""
 
 from collections.abc import Collection
+from urllib.parse import urlencode
 
 from query_config import BASIC_QUERIES, OPTIONAL_QUERIES
 
@@ -21,3 +22,7 @@ def generate_search_queries(
         {"id": query_id, "keyword": template.format(company_name=company_name)}
         for query_id, template in queries.items()
     ]
+
+
+def generate_baidu_search_url(keyword: str) -> str:
+    return "https://www.baidu.com/s?" + urlencode({"wd": keyword})

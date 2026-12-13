@@ -1,7 +1,7 @@
 import streamlit as st
 
 from query_config import BASIC_QUERIES, OPTIONAL_QUERIES
-from search import generate_search_queries
+from search import generate_baidu_search_url, generate_search_queries
 
 
 st.title("企业信息查询助手")
@@ -30,4 +30,6 @@ if st.button("开始查询"):
         queries = generate_search_queries(company_name, selected_query_ids)
         st.subheader(f"搜索问题（共 {len(queries)} 条）")
         for number, query in enumerate(queries, start=1):
-            st.text(f"{number}. {query['keyword']}")
+            keyword = query["keyword"]
+            st.text(f"{number}. {keyword}")
+            st.markdown(f"[在百度搜索]({generate_baidu_search_url(keyword)})")
